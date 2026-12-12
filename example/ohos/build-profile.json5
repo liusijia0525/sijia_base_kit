@@ -1,0 +1,36 @@
+{
+  // 签名证书、keystore 和密码只保留在本机，不要提交到仓库。
+  "app": {
+    "signingConfigs": [],
+    "products": [
+      {
+        "name": "default",
+        "runtimeOS": "HarmonyOS",
+        "compatibleSdkVersion": "5.1.0(18)",
+        "targetSdkVersion": "6.0.0(20)"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "name": "entry",
+      "srcPath": "./entry",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "sijia_base_kit",
+      "srcPath": "../../ohos"
+    },
+    {
+      "name": "flutter_plugin",
+      "srcPath": "./flutter_plugin"
+    }
+  ]
+}

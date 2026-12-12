@@ -1,0 +1,10 @@
+{
+  "module": {
+    "name": "sijia_base_kit",
+    "type": "har",
+    "deviceTypes": [
+      "default",
+      "tablet"
+    ]
+  }
+}

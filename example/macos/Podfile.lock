@@ -1,0 +1,29 @@
+PODS:
+  - Alamofire (5.11.2)
+  - FlutterMacOS (1.0.0)
+  - sijia_base_kit (0.0.1):
+    - FlutterMacOS
+
+DEPENDENCIES:
+  - Alamofire (= 5.11.2)
+  - FlutterMacOS (from `Flutter/ephemeral`)
+  - sijia_base_kit (from `Flutter/ephemeral/.symlinks/plugins/sijia_base_kit/macos`)
+
+SPEC REPOS:
+  trunk:
+    - Alamofire
+
+EXTERNAL SOURCES:
+  FlutterMacOS:
+    :path: Flutter/ephemeral
+  sijia_base_kit:
+    :path: Flutter/ephemeral/.symlinks/plugins/sijia_base_kit/macos
+
+SPEC CHECKSUMS:
+  Alamofire: 400275dd1c6d87d95a041861d2a59da4b520a203
+  FlutterMacOS: d0db08ddef1a9af05a5ec4b724367152bb0500b1
+  sijia_base_kit: 0448f80f774054f6d965bc173ab4eb05c6327fa1
+
+PODFILE CHECKSUM: 68f804a9aea5e40c2968ed7307e97c7531c25da1
+
+COCOAPODS: 1.16.2
