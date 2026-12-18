@@ -1,0 +1,33 @@
+PODS:
+  - Alamofire (5.11.2)
+  - Flutter (1.0.0)
+  - KeychainAccess (4.2.2)
+  - sijia_base_kit (1.0.0):
+    - Flutter
+
+DEPENDENCIES:
+  - Alamofire
+  - Flutter (from `Flutter`)
+  - KeychainAccess
+  - sijia_base_kit (from `.symlinks/plugins/sijia_base_kit/ios`)
+
+SPEC REPOS:
+  trunk:
+    - Alamofire
+    - KeychainAccess
+
+EXTERNAL SOURCES:
+  Flutter:
+    :path: Flutter
+  sijia_base_kit:
+    :path: ".symlinks/plugins/sijia_base_kit/ios"
+
+SPEC CHECKSUMS:
+  Alamofire: 400275dd1c6d87d95a041861d2a59da4b520a203
+  Flutter: cabc95a1d2626b1b06e7179b784ebcf0c0cde467
+  KeychainAccess: c0c4f7f38f6fc7bbe58f5702e25f7bd2f65abf51
+  sijia_base_kit: 02ad96c9164876dccfa5800aeedb5804d20203ab
+
+PODFILE CHECKSUM: 351aa0036d2c4322db8d4b10ad5edb22447fc49d
+
+COCOAPODS: 1.16.2

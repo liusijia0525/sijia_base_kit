@@ -1,0 +1,92 @@
+import groovy.json.JsonOutput
+import org.yaml.snakeyaml.Yaml
+
+plugins {
+    id "com.android.application"
+    id "kotlin-android"
+    id "dev.flutter.flutter-gradle-plugin"
+}
+
+def pubspecFile = rootProject.file('../pubspec.yaml')
+def pubspec = pubspecFile.withReader('UTF-8') { new Yaml().load(it) }
+def flutterVersion = pubspec instanceof Map ? pubspec.version?.toString()?.trim() : null
+
+def flutterVersionParts = flutterVersion?.split(/\+/, -1)
+if (flutterVersionParts?.size() != 2 || !(flutterVersionParts[0] ==~ /[^+\s]+/) ||
+        !(flutterVersionParts[1] ==~ /[0-9]+/) || !flutterVersionParts[1].isInteger() || flutterVersionParts[1].toInteger() < 1) {
+    throw new GradleException("Expected version: <name>+<positive integer> in $pubspecFile (e.g. 1.0.0+1)")
+}
+
+def getBuildProperty = { String name, String legacyName, String fallback ->
+    providers.gradleProperty(name).orElse(providers.gradleProperty(legacyName)).getOrElse(fallback)
+}
+
+def buildFields = [
+    FLUTTER_VERSION: flutterVersion,
+    CHANNEL: providers.gradleProperty('channel').getOrElse('main'),
+    SERVER_ENV: getBuildProperty('server_env', 'serverEnv', 'prod'),
+    APP_BUILD_TIME: getBuildProperty('app_build_time', 'appBuildTime', ''),
+    APP_BUILD_USER: getBuildProperty('app_build_user', 'appBuildUser', ''),
+    APP_BUILD_BRANCH: getBuildProperty('app_build_branch', 'appBuildBranch', ''),
+]
+
+android {
+    namespace "com.sijia.flutter.sijia_base_kit_example"
+    compileSdk flutter.compileSdkVersion
+    ndkVersion flutter.ndkVersion
+
+    defaultConfig {
+        applicationId "com.sijia.flutter.sijia_base_kit_example"
+        minSdk flutter.minSdkVersion
+        targetSdk flutter.targetSdkVersion
+        versionName flutterVersionParts[0]
+        versionCode flutterVersionParts[1].toInteger()
+        buildFields.each { name, value ->
+            buildConfigField 'String', name, JsonOutput.toJson(value)
+        }
+    }
+
+    buildFeatures {
+        buildConfig true
+        viewBinding = true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+
+    buildTypes {
+        release {
+            // TODO: Add your own signing config for the release build.
+            // Signing with the debug keys for now, so `flutter run --release` works.
+            signingConfig signingConfigs.debug
+        }
+    }
+}
+
+flutter {
+    source '../..'
+}
+
+dependencies {
+    implementation fileTree(dir: 'libs', include: ['*.jar', '*.aar'])
+
+    // --------------------- Android 基础依赖 ---------------------
+    implementation "com.google.android.material:material:1.5.0"
+    implementation "com.google.code.gson:gson:2.8.6"
+    implementation 'androidx.core:core:1.12.0'
+    implementation 'androidx.core:core-ktx:1.12.0'
+    implementation "androidx.appcompat:appcompat:1.4.1"
+    implementation "androidx.lifecycle:lifecycle-extensions:2.2.0"
+    implementation "androidx.lifecycle:lifecycle-runtime:2.2.0"
+    implementation "androidx.lifecycle:lifecycle-viewmodel:2.2.0"
+    implementation "androidx.lifecycle:lifecycle-runtime-ktx:2.4.0"
+    implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:2.4.0"
+    implementation "androidx.activity:activity-ktx:1.4.0"
+    implementation "androidx.fragment:fragment-ktx:1.4.0"
+}
